@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>할 일 관리</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>할 일 관리</h1>
+      <button type="button" class="btn-add" id="btnAddTodo">할 일 추가</button>
+    </header>
+
+    <section class="today-section">
+      <h2>오늘의 할 일</h2>
+      <ul class="todo-list" id="todayTodoList"></ul>
+      <p class="empty-message" id="todayEmpty">오늘 예정된 할 일이 없습니다.</p>
+    </section>
+
+    <section class="all-section">
+      <div class="section-header">
+        <h2>전체 할 일 목록</h2>
+        <div class="view-toggle">
+          <button type="button" class="btn-view-toggle active" id="btnListView" data-view="list">목록으로 보기</button>
+          <button type="button" class="btn-view-toggle" id="btnCalendarView" data-view="calendar">달력으로 보기</button>
+        </div>
+      </div>
+      <div id="listViewContainer">
+        <div class="filter-buttons">
+          <button type="button" class="btn-filter active" id="btnFilterAll" data-filter="all">전체</button>
+          <button type="button" class="btn-filter" id="btnFilterCompleted" data-filter="completed">완료</button>
+          <button type="button" class="btn-filter" id="btnFilterIncomplete" data-filter="incomplete">미완료</button>
+        </div>
+        <ul class="todo-list" id="allTodoList"></ul>
+        <p class="empty-message" id="allEmpty">등록된 할 일이 없습니다.</p>
+      </div>
+      <div id="calendarViewContainer" style="display: none;">
+        <div class="calendar-header">
+          <button type="button" class="btn-calendar-nav" id="btnPrevMonth">&lt;</button>
+          <h3 id="calendarMonthYear"></h3>
+          <button type="button" class="btn-calendar-nav" id="btnNextMonth">&gt;</button>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 모달 -->
+  <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="modalTitle" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="modalTitle">새 할 일 추가</h3>
+        <button type="button" class="btn-close" id="btnCloseModal" aria-label="닫기">&times;</button>
+      </div>
+      <form id="todoForm" class="modal-body">
+        <div class="form-group">
+          <label for="todoTitle">제목</label>
+          <input type="text" id="todoTitle" required placeholder="할 일 제목을 입력하세요">
+        </div>
+        <div class="form-group">
+          <label for="todoDetail">상세 내용</label>
+          <textarea id="todoDetail" rows="4" placeholder="상세 내용을 입력하세요"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="todoDate">일자</label>
+          <input type="date" id="todoDate" required>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-cancel" id="btnCancel">취소</button>
+          <button type="submit" class="btn btn-submit" id="btnSubmitTodo">추가하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 할 일 상세 보기 모달 -->
+  <div class="modal-overlay" id="detailModalOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="detailModalTitle" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="detailModalTitle">할 일 상세</h3>
+        <button type="button" class="btn-close" id="btnCloseDetailModal" aria-label="닫기">&times;</button>
+      </div>
+      <div class="modal-body modal-body--readonly">
+        <div class="form-group">
+          <label>제목</label>
+          <div class="detail-value" id="detailTitle"></div>
+        </div>
+        <div class="form-group">
+          <label>상세 내용</label>
+          <div class="detail-value detail-value--multiline" id="detailDetail"></div>
+        </div>
+        <div class="form-group">
+          <label>일자</label>
+          <div class="detail-value" id="detailDate"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-toggle-complete" id="btnToggleComplete">완료하기</button>
+          <button type="button" class="btn btn-edit" id="btnEditTodo">상세 수정</button>
+          <button type="button" class="btn btn-delete" id="btnDeleteTodo">삭제</button>
+          <button type="button" class="btn btn-cancel" id="btnCloseDetail">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 일자별 할 일 목록 모달 -->
+  <div class="modal-overlay" id="dateTodosModalOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="dateTodosModalTitle" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="dateTodosModalTitle">해당 날짜의 할 일</h3>
+        <button type="button" class="btn-close" id="btnCloseDateTodosModal" aria-label="닫기">&times;</button>
+      </div>
+      <div class="modal-body">
+        <ul class="date-todos-list" id="dateTodosList"></ul>
+        <p class="empty-message" id="dateTodosEmpty">해당 날짜에 등록된 할 일이 없습니다.</p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-edit" id="btnAddDateTodo">할 일 추가</button>
+          <button type="button" class="btn btn-cancel" id="btnCloseDateTodos">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
